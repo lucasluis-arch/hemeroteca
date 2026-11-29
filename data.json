@@ -1646,7 +1646,8 @@
     "status": "listo"
    },
    "secundaria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-11-29"
    },
    "galeria": {
     "status": "listo"
