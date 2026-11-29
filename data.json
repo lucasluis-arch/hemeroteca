@@ -1635,6 +1635,10 @@
     "status": "listo",
     "comic": "charlie",
     "doneAt": "2026-11-26"
+   },
+   "secundaria": {
+    "status": "listo",
+    "doneAt": "2026-11-29"
    }
   },
   "2026-11-29": {
