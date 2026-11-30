@@ -1728,6 +1728,10 @@
    },
    "efemerides": {
     "status": "progreso"
+   },
+   "tira": {
+    "status": "pendiente",
+    "comic": "charlie"
    }
   },
   "2026-12-06": {
