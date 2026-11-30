@@ -1716,6 +1716,10 @@
    },
    "efemerides": {
     "status": "progreso"
+   },
+   "tira": {
+    "status": "pendiente",
+    "comic": "mafalda"
    }
   },
   "2026-12-05": {
