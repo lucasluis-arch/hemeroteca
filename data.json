@@ -1677,7 +1677,8 @@
   },
   "2026-12-01": {
    "galeria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-11-30"
    },
    "efemerides": {
     "status": "progreso"
