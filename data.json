@@ -1677,6 +1677,12 @@
    },
    "efemerides": {
     "status": "progreso"
+   },
+   "tira": {
+    "status": "progreso"
+   },
+   "secundaria": {
+    "status": "progreso"
    }
   },
   "2026-12-02": {
