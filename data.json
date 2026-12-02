@@ -1704,11 +1704,13 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "progreso",
-    "comic": "gaturro"
+    "status": "listo",
+    "comic": "gaturro",
+    "doneAt": "2026-12-02"
    },
    "secundaria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-02"
    }
   },
   "2026-12-03": {
