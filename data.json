@@ -1736,6 +1736,9 @@
    "tira": {
     "status": "progreso",
     "comic": "mafalda"
+   },
+   "secundaria": {
+    "status": "progreso"
    }
   },
   "2026-12-05": {
@@ -1748,6 +1751,9 @@
    "tira": {
     "status": "progreso",
     "comic": "charlie"
+   },
+   "secundaria": {
+    "status": "progreso"
    }
   },
   "2026-12-06": {
