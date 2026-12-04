@@ -1729,7 +1729,8 @@
     "comic": "gaturro"
    },
    "secundaria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-04"
    }
   },
   "2026-12-04": {
@@ -1746,7 +1747,8 @@
     "comic": "mafalda"
    },
    "secundaria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-04"
    }
   },
   "2026-12-05": {
