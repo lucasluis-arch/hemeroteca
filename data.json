@@ -1725,8 +1725,9 @@
     "doneAt": "2026-12-04"
    },
    "tira": {
-    "status": "progreso",
-    "comic": "gaturro"
+    "status": "listo",
+    "comic": "gaturro",
+    "doneAt": "2026-12-04"
    },
    "secundaria": {
     "status": "listo",
@@ -1743,8 +1744,9 @@
     "doneAt": "2026-12-04"
    },
    "tira": {
-    "status": "progreso",
-    "comic": "mafalda"
+    "status": "listo",
+    "comic": "mafalda",
+    "doneAt": "2026-12-04"
    },
    "secundaria": {
     "status": "listo",
