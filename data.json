@@ -1778,6 +1778,9 @@
    "tira": {
     "status": "progreso",
     "comic": "garfield"
+   },
+   "secundaria": {
+    "status": "progreso"
    }
   }
  }
