@@ -1763,8 +1763,9 @@
     "doneAt": "2026-12-05"
    },
    "tira": {
-    "status": "progreso",
-    "comic": "charlie"
+    "status": "listo",
+    "comic": "charlie",
+    "doneAt": "2026-12-06"
    },
    "secundaria": {
     "status": "listo",
