@@ -1802,7 +1802,8 @@
     "status": "progreso"
    },
    "galeria": {
-    "status": "progreso"
+    "status": "progreso",
+    "birth": true
    }
   },
   "2026-12-08": {
