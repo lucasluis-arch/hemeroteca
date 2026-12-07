@@ -1822,10 +1822,28 @@
   "2026-12-09": {
    "efemerides": {
     "status": "progreso"
+   },
+   "tira": {
+    "status": "progreso"
+   },
+   "galeria": {
+    "status": "progreso"
+   },
+   "secundaria": {
+    "status": "progreso"
    }
   },
   "2026-12-10": {
    "efemerides": {
+    "status": "progreso"
+   },
+   "tira": {
+    "status": "progreso"
+   },
+   "galeria": {
+    "status": "progreso"
+   },
+   "secundaria": {
     "status": "progreso"
    }
   }
