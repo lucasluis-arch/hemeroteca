@@ -1793,7 +1793,8 @@
   },
   "2026-12-07": {
    "efemerides": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-07"
    },
    "secundaria": {
     "status": "listo",
@@ -1805,8 +1806,9 @@
     "doneAt": "2026-12-07"
    },
    "galeria": {
-    "status": "progreso",
-    "birth": true
+    "status": "listo",
+    "birth": true,
+    "doneAt": "2026-12-07"
    }
   },
   "2026-12-08": {
