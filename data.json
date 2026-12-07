@@ -1800,7 +1800,9 @@
     "doneAt": "2026-12-07"
    },
    "tira": {
-    "status": "progreso"
+    "status": "listo",
+    "comic": "mafalda",
+    "doneAt": "2026-12-07"
    },
    "galeria": {
     "status": "progreso",
