@@ -1796,7 +1796,8 @@
     "status": "progreso"
    },
    "secundaria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-07"
    },
    "tira": {
     "status": "progreso"
