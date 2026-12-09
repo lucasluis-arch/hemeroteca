@@ -1842,7 +1842,8 @@
     "doneAt": "2026-12-09"
    },
    "galeria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-09"
    },
    "secundaria": {
     "status": "listo",
