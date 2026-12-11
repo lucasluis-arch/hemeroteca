@@ -1869,6 +1869,20 @@
     "status": "listo",
     "doneAt": "2026-12-10"
    }
+  },
+  "2026-12-11": {
+   "efemerides": {
+    "status": "progreso"
+   },
+   "secundaria": {
+    "status": "progreso"
+   },
+   "tira": {
+    "status": "progreso"
+   },
+   "galeria": {
+    "status": "progreso"
+   }
   }
  }
 }
