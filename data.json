@@ -1895,6 +1895,13 @@
    },
    "secundaria": {
     "status": "progreso"
+   },
+   "tira": {
+    "status": "progreso",
+    "comic": "garfield"
+   },
+   "galeria": {
+    "status": "progreso"
    }
   }
  }
