@@ -1891,17 +1891,21 @@
   },
   "2026-12-12": {
    "efemerides": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-12"
    },
    "secundaria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-12"
    },
    "tira": {
-    "status": "progreso",
-    "comic": "garfield"
+    "status": "listo",
+    "comic": "garfield",
+    "doneAt": "2026-12-12"
    },
    "galeria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-12"
    }
   }
  }
