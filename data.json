@@ -1910,7 +1910,8 @@
   },
   "2026-12-13": {
    "efemerides": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-13"
    },
    "secundaria": {
     "status": "listo",
@@ -1922,7 +1923,8 @@
     "doneAt": "2026-12-13"
    },
    "galeria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-13"
    }
   },
   "2026-12-14": {
