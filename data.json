@@ -1951,11 +1951,13 @@
     "status": "progreso"
    },
    "secundaria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-14"
    },
    "tira": {
-    "status": "progreso",
-    "comic": "charlie"
+    "status": "listo",
+    "comic": "charlie",
+    "doneAt": "2026-12-14"
    },
    "galeria": {
     "status": "progreso"
