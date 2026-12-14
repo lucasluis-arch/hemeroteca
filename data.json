@@ -1929,7 +1929,8 @@
   },
   "2026-12-14": {
    "galeria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-14"
    },
    "tira": {
     "status": "listo",
@@ -1941,7 +1942,8 @@
     "doneAt": "2026-12-13"
    },
    "efemerides": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-14"
    }
   },
   "2026-12-15": {
