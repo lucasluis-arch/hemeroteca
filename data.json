@@ -1967,7 +1967,8 @@
   },
   "2026-12-16": {
    "tira": {
-    "status": "progreso"
+    "status": "progreso",
+    "comic": "charlie"
    },
    "galeria": {
     "status": "progreso"
@@ -1981,7 +1982,8 @@
   },
   "2026-12-17": {
    "tira": {
-    "status": "progreso"
+    "status": "progreso",
+    "comic": "garfield"
    },
    "galeria": {
     "status": "progreso"
@@ -1995,7 +1997,8 @@
   },
   "2026-12-18": {
    "tira": {
-    "status": "progreso"
+    "status": "progreso",
+    "comic": "charlie"
    },
    "galeria": {
     "status": "progreso"
