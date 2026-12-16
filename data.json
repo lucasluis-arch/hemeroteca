@@ -1964,6 +1964,62 @@
     "status": "listo",
     "doneAt": "2026-12-14"
    }
+  },
+  "2026-12-16": {
+   "tira": {
+    "status": "progreso"
+   },
+   "galeria": {
+    "status": "progreso"
+   },
+   "secundaria": {
+    "status": "progreso"
+   },
+   "efemerides": {
+    "status": "progreso"
+   }
+  },
+  "2026-12-17": {
+   "tira": {
+    "status": "progreso"
+   },
+   "galeria": {
+    "status": "progreso"
+   },
+   "secundaria": {
+    "status": "progreso"
+   },
+   "efemerides": {
+    "status": "progreso"
+   }
+  },
+  "2026-12-18": {
+   "tira": {
+    "status": "progreso"
+   },
+   "galeria": {
+    "status": "progreso"
+   },
+   "secundaria": {
+    "status": "progreso"
+   },
+   "efemerides": {
+    "status": "progreso"
+   }
+  },
+  "2026-12-19": {
+   "tira": {
+    "status": "progreso"
+   },
+   "galeria": {
+    "status": "progreso"
+   },
+   "secundaria": {
+    "status": "progreso"
+   },
+   "efemerides": {
+    "status": "progreso"
+   }
   }
  }
 }
