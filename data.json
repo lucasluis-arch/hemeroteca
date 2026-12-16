@@ -1972,7 +1972,8 @@
     "doneAt": "2026-12-16"
    },
    "galeria": {
-    "status": "progreso"
+    "status": "progreso",
+    "birth": true
    },
    "secundaria": {
     "status": "listo",
