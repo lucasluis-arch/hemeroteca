@@ -1967,14 +1967,16 @@
   },
   "2026-12-16": {
    "tira": {
-    "status": "progreso",
-    "comic": "charlie"
+    "status": "listo",
+    "comic": "charlie",
+    "doneAt": "2026-12-16"
    },
    "galeria": {
     "status": "progreso"
    },
    "secundaria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-16"
    },
    "efemerides": {
     "status": "progreso"
@@ -1982,14 +1984,16 @@
   },
   "2026-12-17": {
    "tira": {
-    "status": "progreso",
-    "comic": "garfield"
+    "status": "listo",
+    "comic": "garfield",
+    "doneAt": "2026-12-16"
    },
    "galeria": {
     "status": "progreso"
    },
    "secundaria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-16"
    },
    "efemerides": {
     "status": "progreso"
@@ -1997,14 +2001,16 @@
   },
   "2026-12-18": {
    "tira": {
-    "status": "progreso",
-    "comic": "charlie"
+    "status": "listo",
+    "comic": "charlie",
+    "doneAt": "2026-12-16"
    },
    "galeria": {
     "status": "progreso"
    },
    "secundaria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-16"
    },
    "efemerides": {
     "status": "progreso"
@@ -2012,14 +2018,16 @@
   },
   "2026-12-19": {
    "tira": {
-    "status": "progreso",
-    "comic": "charlie"
+    "status": "listo",
+    "comic": "charlie",
+    "doneAt": "2026-12-16"
    },
    "galeria": {
     "status": "progreso"
    },
    "secundaria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-16"
    },
    "efemerides": {
     "status": "progreso"
