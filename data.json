@@ -2044,18 +2044,21 @@
   },
   "2026-12-20": {
    "tira": {
-    "status": "progreso",
-    "comic": "mafalda"
+    "status": "listo",
+    "comic": "mafalda",
+    "doneAt": "2026-12-19"
    },
    "secundaria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-19"
    },
    "efemerides": {
     "status": "listo",
     "doneAt": "2026-12-19"
    },
    "galeria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-19"
    }
   }
  }
