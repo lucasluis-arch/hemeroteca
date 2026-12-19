@@ -2042,8 +2042,14 @@
   },
   "2026-12-20": {
    "tira": {
-    "status": "pendiente",
+    "status": "progreso",
     "comic": "mafalda"
+   },
+   "secundaria": {
+    "status": "progreso"
+   },
+   "efemerides": {
+    "status": "progreso"
    }
   }
  }
