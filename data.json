@@ -2063,7 +2063,8 @@
   },
   "2026-12-21": {
    "efemerides": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-20"
    },
    "secundaria": {
     "status": "progreso"
@@ -2079,7 +2080,8 @@
   },
   "2026-12-22": {
    "efemerides": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-20"
    },
    "secundaria": {
     "status": "progreso"
