@@ -2069,7 +2069,8 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "progreso"
+    "status": "progreso",
+    "comic": "mafalda"
    },
    "galeria": {
     "status": "progreso"
