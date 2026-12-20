@@ -2069,8 +2069,9 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "progreso",
-    "comic": "mafalda"
+    "status": "listo",
+    "comic": "mafalda",
+    "doneAt": "2026-12-20"
    },
    "galeria": {
     "status": "progreso"
@@ -2084,8 +2085,9 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "progreso",
-    "comic": "mafalda"
+    "status": "listo",
+    "comic": "mafalda",
+    "doneAt": "2026-12-20"
    },
    "galeria": {
     "status": "progreso"
