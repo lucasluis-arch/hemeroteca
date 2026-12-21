@@ -272,7 +272,7 @@
 <div class="overlay" id="tirasModal" hidden>
   <div class="modal">
     <h2>Conteo de tiras</h2>
-    <p>Cargá cuántas tiras de cada una se publicaron en total hasta el día que elijas, ese día incluido. A partir del día siguiente el panel suma solo las que van saliendo.</p>
+    <p>Cargá cuántas tiras de cada una llevás en total y el último día que cubre ese conteo, ese día incluido. Puede ser un día futuro si ya contaste tiras que todavía no salieron. Los días posteriores se suman solos a medida que se publican.</p>
     <div class="f"><label for="tAsOf">Conteo hasta el día</label><input type="date" id="tAsOf"></div>
     <table class="tbl"><tbody id="tRows"></tbody></table>
     <div class="actions"><button class="btn main" id="tSave">Guardar</button><button class="btn" data-close>Cancelar</button></div>
@@ -359,6 +359,8 @@ const DEFAULT_SECTIONS = {
 };
 const DEFAULT_STARTS = {heraldo:'2021-09-21', galeria:'2022-01-17'};
 const STATS_SINCE = '2027-01-01';
+const DIADE_SINCE = '2027-01-01'; // la sección Día de… existe desde esta fecha
+const secsFor = iso => iso < DIADE_SINCE ? SECS.filter(k => k !== 'diade') : SECS;
 const COMICS = [{id:'mafalda',label:'Mafalda'},{id:'gaturro',label:'Gaturro'},{id:'garfield',label:'Garfield'},{id:'charlie',label:'Charlie Brown'},{id:'pingu',label:'Pingu'}];
 const COLS = [
   {key:'efemerides', title:'Efemérides'},
@@ -604,8 +606,9 @@ function nextRound(pub){
 }
 
 function dayStatus(iso){
+  const secs = secsFor(iso);
   const st = {}; SECS.forEach(k => st[k] = cellOf(iso,k).status === 'listo');
-  const full = SECS.every(k => st[k]);
+  const full = secs.every(k => st[k]);
   return {st, full, active: !full && st.efemerides && st.galeria};
 }
 function stats(){
@@ -704,7 +707,7 @@ function dayHtml(iso){
     <div class="dh"><span class="d">${p.d}</span><span class="m">${MON3[p.m-1]}</span><span class="n">H ${issue('heraldo',iso)}<br>G ${issue('galeria',iso)}</span></div>
     <div class="badges">${badges}</div>
     <div class="sr s-efemerides"><span class="lb">Efemérides</span>${stBtn(iso,'efemerides',cellOf(iso,'efemerides').status)}</div>
-    <div class="sr s-diade"><span class="lb">Día de…</span>${stBtn(iso,'diade',cellOf(iso,'diade').status)}</div>
+    <div class="sr s-diade"><span class="lb${iso < DIADE_SINCE ? ' soft' : ''}">Día de…</span>${iso < DIADE_SINCE ? '<span class="lb soft" style="flex:none">desde el 1/1</span>' : stBtn(iso,'diade',cellOf(iso,'diade').status)}</div>
     <div class="sr s-secundaria"><span class="lb" title="${esc(sectionName(iso))}">${esc(sec.short || sec.label)}</span>${stBtn(iso,'secundaria',cellOf(iso,'secundaria').status)}</div>
     <div class="sr s-tira"><select data-comic="${iso}" class="${tc.comic ? '' : 'empty'}" aria-label="Tira del ${iso}">${opts}</select><button type="button" class="dice" data-dice="${iso}" title="Tirar el dado">🎲</button>${stBtn(iso,'tira',tc.status)}</div>
     <div class="sr s-galeria"><span class="lb${g.name ? '' : ' soft'}" title="${esc(g.name || 'Galería')}">${flags} ${esc(g.name || 'Galería')}</span><button type="button" class="pen" data-pen="${iso}" aria-label="Efeméride de artista del ${iso}" title="Nacimiento o defunción de artista">✎</button>${stBtn(iso,'galeria',g.status)}</div>
@@ -879,8 +882,8 @@ function comicTotals(){
   COMICS.forEach(x => { tot[x.id] = c && c.base ? (Number(c.base[x.id]) || 0) : 0; sched[x.id] = 0; });
   Object.entries(S.data.days).forEach(([iso,d]) => {
     const id = d.tira && d.tira.comic; if(!(id in tot)) return;
-    if(diffDays(iso, last) < 0) sched[id]++;
-    else if(!c || diffDays(c.asOf, iso) > 0) tot[id]++;
+    if(c && diffDays(c.asOf, iso) <= 0) return; // ya incluida en el conteo manual
+    if(diffDays(iso, last) < 0) sched[id]++; else tot[id]++;
   });
   return {tot, sched, configured: !!c};
 }
@@ -896,7 +899,7 @@ function renderPano(){
   Object.entries(S.data.days).forEach(([iso,day]) => {
     if(diffDays(since, iso) < 0) return;
     let maxDone = null, all = true;
-    SECS.forEach(sec => {
+    secsFor(iso).forEach(sec => {
       const c = day[sec];
       if(!c || c.status !== 'listo'){ all = false; return; }
       if(!c.doneAt) return;
