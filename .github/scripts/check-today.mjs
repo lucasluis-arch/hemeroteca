@@ -19,6 +19,8 @@ const DEFAULT_SECTIONS = {
 };
 const DEFAULT_STARTS = { heraldo: '2021-09-21', galeria: '2022-01-17' };
 const SECS = ['efemerides', 'diade', 'secundaria', 'tira', 'galeria'];
+const DIADE_SINCE = '2027-01-01'; // la sección Día de… existe desde esta fecha
+const secsFor = (iso) => (iso < DIADE_SINCE ? SECS.filter((s) => s !== 'diade') : SECS);
 const COMICS = { mafalda: 'Mafalda', gaturro: 'Gaturro', garfield: 'Garfield', charlie: 'Charlie Brown', pingu: 'Pingu' };
 const NAMES = { heraldo: 'el Heraldo', galeria: 'la Galería' };
 const WEEKDAYS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
@@ -70,7 +72,7 @@ const statusOf = (data, iso, sec) => data.days?.[iso]?.[sec]?.status || 'pendien
 const findPeriod = (data, iso) => (data.periods || []).find((p) => diffDays(p.startDate, iso) >= 0 && diffDays(iso, p.endDate) >= 0) || null;
 const startsOf = (data) => ({ ...DEFAULT_STARTS, ...(data.settings?.starts || {}) });
 const issue = (data, pub, iso) => 1 + diffDays(startsOf(data)[pub], iso);
-const fullyReady = (data, iso) => SECS.every((s) => statusOf(data, iso, s) === 'listo');
+const fullyReady = (data, iso) => secsFor(iso).every((s) => statusOf(data, iso, s) === 'listo');
 function sectionName(data, wd) {
   const s = { ...DEFAULT_SECTIONS, ...(data.settings?.sections || {}) }[wd] || DEFAULT_SECTIONS[wd];
   return s.short && !s.label.toLowerCase().includes(s.short.toLowerCase().slice(0, 4)) ? `${s.label} (${s.short})` : s.label;
@@ -110,11 +112,11 @@ export function buildEmail(data, iso) {
   const comic = COMICS[day.tira?.comic];
   const checklist = [
     { label: 'Efemérides', status: statusOf(data, iso, 'efemerides') },
-    { label: 'Día de…', status: statusOf(data, iso, 'diade') },
     { label: sectionName(data, wd), status: statusOf(data, iso, 'secundaria') },
     { label: comic ? `Tira cómica (${comic})` : 'Tira cómica', status: statusOf(data, iso, 'tira') },
     { label: 'Galería de Goma', status: statusOf(data, iso, 'galeria') },
   ];
+  if (iso >= DIADE_SINCE) checklist.splice(1, 0, { label: 'Día de…', status: statusOf(data, iso, 'diade') });
   const missing = checklist.filter((i) => i.status !== 'listo');
 
   const p = parts(iso);
