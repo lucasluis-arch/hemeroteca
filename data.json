@@ -2128,9 +2128,8 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "listo",
-    "comic": "gaturro",
-    "doneAt": "2026-12-21"
+    "status": "progreso",
+    "comic": "gaturro"
    },
    "secundaria": {
     "status": "progreso"
