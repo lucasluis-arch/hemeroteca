@@ -2094,6 +2094,34 @@
    "galeria": {
     "status": "progreso"
    }
+  },
+  "2026-12-23": {
+   "galeria": {
+    "status": "progreso"
+   },
+   "tira": {
+    "status": "progreso"
+   },
+   "secundaria": {
+    "status": "progreso"
+   },
+   "efemerides": {
+    "status": "progreso"
+   }
+  },
+  "2026-12-24": {
+   "galeria": {
+    "status": "progreso"
+   },
+   "tira": {
+    "status": "progreso"
+   },
+   "secundaria": {
+    "status": "progreso"
+   },
+   "efemerides": {
+    "status": "progreso"
+   }
   }
  }
 }
