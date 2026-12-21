@@ -2100,7 +2100,8 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "progreso"
+    "status": "progreso",
+    "comic": "garfield"
    },
    "secundaria": {
     "status": "progreso"
