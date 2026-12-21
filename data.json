@@ -2103,12 +2103,12 @@
    "secundaria": {
     "status": "progreso"
    },
-   "tira": {
-    "status": "listo",
-    "doneAt": "2026-12-20"
-   },
    "galeria": {
     "status": "progreso"
+   },
+   "tira": {
+    "status": "listo",
+    "doneAt": "2026-12-21"
    }
   },
   "2026-12-23": {
