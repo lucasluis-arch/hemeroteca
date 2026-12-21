@@ -34,6 +34,16 @@
   "starts": {
    "heraldo": "2021-09-21",
    "galeria": "2022-01-17"
+  },
+  "comics": {
+   "asOf": "2026-12-22",
+   "base": {
+    "mafalda": 52,
+    "gaturro": 46,
+    "garfield": 46,
+    "charlie": 39,
+    "pingu": 1
+   }
   }
  },
  "numbering": {
