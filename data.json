@@ -2095,7 +2095,8 @@
     "doneAt": "2026-12-20"
    },
    "secundaria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-21"
    },
    "tira": {
     "status": "listo",
@@ -2103,7 +2104,8 @@
     "comic": "mafalda"
    },
    "galeria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-21"
    }
   },
   "2026-12-22": {
