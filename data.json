@@ -2128,9 +2128,8 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "listo",
-    "comic": "garfield",
-    "doneAt": "2026-12-21"
+    "status": "progreso",
+    "comic": "garfield"
    },
    "secundaria": {
     "status": "progreso"
@@ -2144,9 +2143,8 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "listo",
-    "comic": "garfield",
-    "doneAt": "2026-12-21"
+    "status": "progreso",
+    "comic": "garfield"
    },
    "secundaria": {
     "status": "progreso"
