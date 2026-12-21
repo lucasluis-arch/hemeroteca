@@ -2089,7 +2089,8 @@
    },
    "tira": {
     "status": "listo",
-    "doneAt": "2026-12-20"
+    "doneAt": "2026-12-20",
+    "comic": "mafalda"
    },
    "galeria": {
     "status": "progreso"
