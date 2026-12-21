@@ -30,16 +30,20 @@
     "label": "El Rancho de Angela",
     "short": "Rancho"
    }
+  },
+  "starts": {
+   "heraldo": "2021-09-21",
+   "galeria": "2022-01-17"
   }
  },
  "numbering": {
   "heraldo": {
-   "anchorNumber": 1810,
-   "anchorDate": "2026-09-08"
+   "anchorNumber": 1,
+   "anchorDate": "2021-09-21"
   },
   "galeria": {
-   "anchorNumber": 1690,
-   "anchorDate": "2026-09-08"
+   "anchorNumber": 1,
+   "anchorDate": "2022-01-17"
   }
  },
  "periods": [
