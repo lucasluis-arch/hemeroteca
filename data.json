@@ -2154,7 +2154,8 @@
     "doneAt": "2026-12-22"
    },
    "secundaria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-22"
    },
    "efemerides": {
     "status": "progreso"
