@@ -2189,8 +2189,9 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "progreso",
-    "comic": "charlie"
+    "status": "listo",
+    "comic": "charlie",
+    "doneAt": "2026-12-23"
    },
    "secundaria": {
     "status": "listo",
