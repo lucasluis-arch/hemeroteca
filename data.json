@@ -2193,7 +2193,8 @@
     "comic": "charlie"
    },
    "secundaria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-23"
    },
    "efemerides": {
     "status": "progreso"
