@@ -2167,7 +2167,8 @@
   },
   "2026-12-25": {
    "efemerides": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-23"
    },
    "secundaria": {
     "status": "progreso"
@@ -2177,7 +2178,8 @@
     "comic": "charlie"
    },
    "galeria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-23"
    }
   },
   "2026-12-26": {
