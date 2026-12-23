@@ -2171,11 +2171,13 @@
     "doneAt": "2026-12-23"
    },
    "secundaria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-23"
    },
    "tira": {
-    "status": "progreso",
-    "comic": "charlie"
+    "status": "listo",
+    "comic": "charlie",
+    "doneAt": "2026-12-23"
    },
    "galeria": {
     "status": "listo",
