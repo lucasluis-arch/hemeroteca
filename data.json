@@ -2211,7 +2211,8 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "progreso"
+    "status": "progreso",
+    "comic": "charlie"
    },
    "galeria": {
     "status": "progreso"
