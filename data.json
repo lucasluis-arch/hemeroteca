@@ -2202,6 +2202,34 @@
     "status": "listo",
     "doneAt": "2026-12-23"
    }
+  },
+  "2026-12-27": {
+   "efemerides": {
+    "status": "progreso"
+   },
+   "secundaria": {
+    "status": "progreso"
+   },
+   "tira": {
+    "status": "progreso"
+   },
+   "galeria": {
+    "status": "progreso"
+   }
+  },
+  "2026-12-28": {
+   "efemerides": {
+    "status": "progreso"
+   },
+   "secundaria": {
+    "status": "progreso"
+   },
+   "tira": {
+    "status": "progreso"
+   },
+   "galeria": {
+    "status": "progreso"
+   }
   }
  }
 }
