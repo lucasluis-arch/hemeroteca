@@ -2211,8 +2211,9 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "progreso",
-    "comic": "charlie"
+    "status": "listo",
+    "comic": "charlie",
+    "doneAt": "2026-12-24"
    },
    "galeria": {
     "status": "progreso"
@@ -2226,8 +2227,9 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "progreso",
-    "comic": "charlie"
+    "status": "listo",
+    "comic": "charlie",
+    "doneAt": "2026-12-24"
    },
    "galeria": {
     "status": "progreso"
