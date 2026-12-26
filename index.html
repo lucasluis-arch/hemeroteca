@@ -471,7 +471,10 @@ function commit(op, opts){
   else renderList();
   renderChrome();
 }
-function setCell(iso, sec, v, bump){ commit({t:'cell', iso, sec, v: isEmptyCell(v) ? null : v}, {rows:[iso], bump: bump ? sec : null}); }
+function setCell(iso, sec, v, bump){
+  const comicChanged = sec === 'tira' && (cellOf(iso,'tira').comic || '') !== ((v && v.comic) || '');
+  commit({t:'cell', iso, sec, v: isEmptyCell(v) ? null : v}, comicChanged ? null : {rows:[iso], bump: bump ? sec : null});
+}
 
 /* ---------- GitHub ---------- */
 const API = 'https://api.github.com';
@@ -701,7 +704,8 @@ function dayHtml(iso){
   if(dayStatus(iso).full) cls.push('full');
   const badges = (iso === t ? '<span class="badge hoy">hoy</span>' : '') + ms.map(m => `<span class="badge ${m.kind}">${esc(m.text)}</span>`).join('');
   const sec = sectionFor(iso), tc = cellOf(iso,'tira'), g = cellOf(iso,'galeria');
-  const opts = `<option value="">Tira…</option>` + COMICS.map(c => `<option value="${c.id}"${tc.comic === c.id ? ' selected' : ''}>${c.label}</option>`).join('');
+  const tn = tc.comic ? comicTotals().num[iso] : null;
+  const opts = `<option value="">Tira…</option>` + COMICS.map(c => `<option value="${c.id}"${tc.comic === c.id ? ' selected' : ''}>${c.label}${tc.comic === c.id && tn ? ' ' + tn : ''}</option>`).join('');
   const flags = (g.birth ? '<span class="flag n" title="Nacimiento">N</span>' : '') + (g.death ? '<span class="flag m" title="Defunción">✝</span>' : '');
   return `<div class="${cls.join(' ')}" data-day="${iso}"${iso === t ? ' id="todayCard"' : ''}>
     <div class="dh"><span class="d">${p.d}</span><span class="m">${MON3[p.m-1]}</span><span class="n">H ${issue('heraldo',iso)}<br>G ${issue('galeria',iso)}</span></div>
@@ -880,12 +884,17 @@ function comicTotals(){
   const last = lastPublished();
   const tot = {}, sched = {};
   COMICS.forEach(x => { tot[x.id] = c && c.base ? (Number(c.base[x.id]) || 0) : 0; sched[x.id] = 0; });
-  Object.entries(S.data.days).forEach(([iso,d]) => {
+  const num = {}, lastDay = {};
+  Object.keys(S.data.days).sort().forEach(iso => {
+    const d = S.data.days[iso];
     const id = d.tira && d.tira.comic; if(!(id in tot)) return;
     if(c && diffDays(c.asOf, iso) <= 0) return; // ya incluida en el conteo manual
-    if(diffDays(iso, last) < 0) sched[id]++; else tot[id]++;
+    tot[id]++;                                   // cuenta aunque todavía no se haya publicado
+    num[iso] = tot[id];                          // número de esa tira en ese día
+    lastDay[id] = iso;
+    if(diffDays(iso, last) < 0) sched[id]++;
   });
-  return {tot, sched, configured: !!c};
+  return {tot, sched, num, lastDay, configured: !!c};
 }
 
 function renderPano(){
@@ -927,8 +936,8 @@ function renderPano(){
   const max = Math.max(...Object.values(ct.tot), 1);
   const total = Object.values(ct.tot).reduce((a,b) => a+b, 0);
   const schedTotal = Object.values(ct.sched).reduce((a,b) => a+b, 0);
-  document.getElementById('miniTiras').innerHTML = COMICS.map(c => `<span>${c.label}</span><span class="bar"><span style="width:${Math.round(ct.tot[c.id]/max*100)}%"></span></span><span class="val">${ct.tot[c.id]}</span>`).join('')
-    + `<span style="grid-column:1/-1; font-size:12px; color:var(--ink-soft)">${ct.configured ? `Total ${total}` : 'Falta el conteo inicial'}${schedTotal ? ` · ${schedTotal} elegidas para días que no salieron` : ''}</span>`;
+  document.getElementById('miniTiras').innerHTML = COMICS.map(c => `<span title="${ct.lastDay[c.id] ? 'Última: ' + shortDate(ct.lastDay[c.id]) : ''}">${c.label}</span><span class="bar"><span style="width:${Math.round(ct.tot[c.id]/max*100)}%"></span></span><span class="val" title="${ct.lastDay[c.id] ? 'N°' + ct.tot[c.id] + ' el ' + shortDate(ct.lastDay[c.id]) : ''}">${ct.tot[c.id]}</span>`).join('')
+    + `<span style="grid-column:1/-1; font-size:12px; color:var(--ink-soft)">${ct.configured ? `Total ${total}, contando las ya elegidas` : 'Falta el conteo inicial'}${schedTotal ? ` · ${total - schedTotal} ya publicadas` : ''}</span>`;
   document.getElementById('pTira').innerHTML = '';
 
   let births = 0, deaths = 0;
