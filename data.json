@@ -2277,7 +2277,8 @@
   },
   "2026-12-31": {
    "efemerides": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-26"
    },
    "secundaria": {
     "status": "progreso"
@@ -2287,7 +2288,8 @@
     "comic": "garfield"
    },
    "galeria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-26"
    }
   }
  }
