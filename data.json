@@ -2250,6 +2250,11 @@
    "efemerides": {
     "status": "progreso"
    }
+  },
+  "2026-12-31": {
+   "efemerides": {
+    "status": "progreso"
+   }
   }
  }
 }
