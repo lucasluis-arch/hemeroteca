@@ -2264,7 +2264,8 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "progreso"
+    "status": "progreso",
+    "comic": "mafalda"
    },
    "secundaria": {
     "status": "progreso"
