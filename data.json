@@ -2251,8 +2251,9 @@
     "doneAt": "2026-12-26"
    },
    "tira": {
-    "status": "progreso",
-    "comic": "garfield"
+    "status": "listo",
+    "comic": "garfield",
+    "doneAt": "2026-12-26"
    },
    "secundaria": {
     "status": "progreso"
@@ -2268,8 +2269,9 @@
     "doneAt": "2026-12-26"
    },
    "tira": {
-    "status": "progreso",
-    "comic": "garfield"
+    "status": "listo",
+    "comic": "garfield",
+    "doneAt": "2026-12-26"
    },
    "secundaria": {
     "status": "progreso"
@@ -2284,8 +2286,9 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "progreso",
-    "comic": "mafalda"
+    "status": "listo",
+    "comic": "mafalda",
+    "doneAt": "2026-12-26"
    },
    "galeria": {
     "status": "listo",
