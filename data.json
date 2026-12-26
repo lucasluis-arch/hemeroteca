@@ -2244,15 +2244,43 @@
   "2026-12-29": {
    "efemerides": {
     "status": "progreso"
+   },
+   "galeria": {
+    "status": "progreso"
+   },
+   "tira": {
+    "status": "progreso",
+    "comic": "garfield"
+   },
+   "secundaria": {
+    "status": "progreso"
    }
   },
   "2026-12-30": {
    "efemerides": {
     "status": "progreso"
+   },
+   "galeria": {
+    "status": "progreso"
+   },
+   "tira": {
+    "status": "progreso"
+   },
+   "secundaria": {
+    "status": "progreso"
    }
   },
   "2026-12-31": {
    "efemerides": {
+    "status": "progreso"
+   },
+   "secundaria": {
+    "status": "progreso"
+   },
+   "tira": {
+    "status": "progreso"
+   },
+   "galeria": {
     "status": "progreso"
    }
   }
