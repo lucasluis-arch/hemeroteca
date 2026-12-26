@@ -2243,10 +2243,12 @@
   },
   "2026-12-29": {
    "efemerides": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-26"
    },
    "galeria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-26"
    },
    "tira": {
     "status": "progreso",
