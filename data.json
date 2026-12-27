@@ -2322,7 +2322,8 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "progreso"
+    "status": "progreso",
+    "comic": "charlie"
    },
    "secundaria": {
     "status": "progreso"
