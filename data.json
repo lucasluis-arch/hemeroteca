@@ -2320,6 +2320,15 @@
    },
    "galeria": {
     "status": "progreso"
+   },
+   "tira": {
+    "status": "progreso"
+   },
+   "secundaria": {
+    "status": "progreso"
+   },
+   "diade": {
+    "status": "progreso"
    }
   },
   "2027-01-03": {
