@@ -2313,6 +2313,31 @@
    "efemerides": {
     "status": "progreso"
    }
+  },
+  "2027-01-02": {
+   "efemerides": {
+    "status": "progreso"
+   },
+   "galeria": {
+    "status": "progreso"
+   }
+  },
+  "2027-01-03": {
+   "efemerides": {
+    "status": "progreso"
+   },
+   "diade": {
+    "status": "progreso"
+   },
+   "secundaria": {
+    "status": "progreso"
+   },
+   "galeria": {
+    "status": "progreso"
+   },
+   "tira": {
+    "status": "progreso"
+   }
   }
  }
 }
