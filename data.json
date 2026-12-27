@@ -2344,20 +2344,25 @@
   },
   "2027-01-03": {
    "efemerides": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-27"
    },
    "diade": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-27"
    },
    "secundaria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-27"
    },
    "galeria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-27"
    },
    "tira": {
-    "status": "progreso",
-    "comic": "garfield"
+    "status": "listo",
+    "comic": "garfield",
+    "doneAt": "2026-12-27"
    }
   }
  }
