@@ -2374,6 +2374,9 @@
    },
    "galeria": {
     "status": "progreso"
+   },
+   "tira": {
+    "status": "progreso"
    }
   }
  }
