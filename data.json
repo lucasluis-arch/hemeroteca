@@ -2388,7 +2388,8 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "progreso"
+    "status": "progreso",
+    "comic": "gaturro"
    },
    "galeria": {
     "status": "progreso"
@@ -2402,7 +2403,8 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "progreso"
+    "status": "progreso",
+    "comic": "gaturro"
    },
    "galeria": {
     "status": "progreso"
