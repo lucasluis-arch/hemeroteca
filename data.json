@@ -2382,6 +2382,23 @@
   "2027-01-05": {
    "diade": {
     "status": "progreso"
+   },
+   "efemerides": {
+    "status": "progreso"
+   },
+   "tira": {
+    "status": "progreso"
+   },
+   "galeria": {
+    "status": "progreso"
+   }
+  },
+  "2027-01-06": {
+   "efemerides": {
+    "status": "progreso"
+   },
+   "diade": {
+    "status": "progreso"
    }
   }
  }
