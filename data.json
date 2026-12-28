@@ -2364,6 +2364,14 @@
     "comic": "garfield",
     "doneAt": "2026-12-27"
    }
+  },
+  "2027-01-04": {
+   "efemerides": {
+    "status": "progreso"
+   },
+   "diade": {
+    "status": "progreso"
+   }
   }
  }
 }
