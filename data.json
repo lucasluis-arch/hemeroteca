@@ -2467,8 +2467,9 @@
     "doneAt": "2026-12-29"
    },
    "tira": {
-    "status": "progreso",
-    "comic": "mafalda"
+    "status": "listo",
+    "comic": "mafalda",
+    "doneAt": "2026-12-29"
    },
    "diade": {
     "status": "listo",
