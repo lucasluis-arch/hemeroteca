@@ -2507,6 +2507,17 @@
    "galeria": {
     "status": "progreso"
    }
+  },
+  "2027-01-12": {
+   "efemerides": {
+    "status": "progreso"
+   },
+   "diade": {
+    "status": "progreso"
+   },
+   "tira": {
+    "status": "progreso"
+   }
   }
  }
 }
