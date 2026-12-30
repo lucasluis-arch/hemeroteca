@@ -2482,10 +2482,12 @@
   },
   "2027-01-10": {
    "efemerides": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-30"
    },
    "diade": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-30"
    },
    "tira": {
     "status": "listo",
