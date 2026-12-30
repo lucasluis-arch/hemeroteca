@@ -2530,7 +2530,8 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "progreso"
+    "status": "progreso",
+    "comic": "gaturro"
    }
   },
   "2027-01-14": {
@@ -2538,7 +2539,8 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "progreso"
+    "status": "progreso",
+    "comic": "garfield"
    }
   },
   "2027-01-15": {
@@ -2546,7 +2548,8 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "progreso"
+    "status": "progreso",
+    "comic": "charlie"
    }
   },
   "2027-01-16": {
@@ -2554,7 +2557,8 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "progreso"
+    "status": "progreso",
+    "comic": "charlie"
    }
   },
   "2027-01-17": {
@@ -2562,7 +2566,8 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "progreso"
+    "status": "progreso",
+    "comic": "gaturro"
    }
   }
  }
