@@ -128,7 +128,7 @@
   .pick:hover{border-color:var(--ink-soft)}
   .pick .nm{overflow:hidden; text-overflow:ellipsis}
   .pick .no{margin-left:auto; font-family:var(--mono); font-size:11px; font-weight:700; color:var(--ink)}
-  .pick.empty{color:var(--ink-soft)}
+  .pick.none{color:var(--ink-soft)}
   .pick select{position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; border:0}
   .flag{font-family:var(--mono); font-size:9.5px; font-weight:700; border-radius:2px; padding:0 3px; color:var(--paper)}
   .flag.n{background:var(--green)} .flag.m{background:var(--ink)}
@@ -729,7 +729,7 @@ function dayHtml(iso){
     <div class="sr s-efemerides"><span class="lb">Efemérides</span>${stBtn(iso,'efemerides',cellOf(iso,'efemerides').status)}</div>
     <div class="sr s-diade"><span class="lb${iso < DIADE_SINCE ? ' soft' : ''}">Día de…</span>${iso < DIADE_SINCE ? '<span class="lb soft" style="flex:none">desde el 1/1</span>' : stBtn(iso,'diade',cellOf(iso,'diade').status)}</div>
     <div class="sr s-secundaria"><span class="lb" title="${esc(sectionName(iso))}">${esc(sec.short || sec.label)}</span>${stBtn(iso,'secundaria',cellOf(iso,'secundaria').status)}</div>
-    <div class="sr s-tira"><label class="pick${tLabel ? '' : ' empty'}" title="${tLabel ? esc(tLabel.label) + (tn ? ' N°' + tn : '') : 'Elegir tira o tirar el dado'}"><span class="nm">${tLabel ? esc(tLabel.label) : 'Tira… 🎲'}</span>${tn ? `<span class="no">${tn}</span>` : ''}<select data-comic="${iso}" aria-label="Tira del ${iso}">${opts}</select></label>${stBtn(iso,'tira',tc.status)}</div>
+    <div class="sr s-tira"><label class="pick${tLabel ? '' : ' none'}" title="${tLabel ? esc(tLabel.label) + (tn ? ' N°' + tn : '') : 'Elegir tira o tirar el dado'}"><span class="nm">${tLabel ? esc(tLabel.label) : 'Elegir tira'}</span>${tn ? `<span class="no">${tn}</span>` : ''}<select data-comic="${iso}" aria-label="Tira del ${iso}">${opts}</select></label>${stBtn(iso,'tira',tc.status)}</div>
     <div class="sr s-galeria"><span class="lb${g.name ? '' : ' soft'}" title="${esc(g.name || 'Galería')}">${flags} ${esc(g.name || 'Galería')}</span><button type="button" class="pen" data-pen="${iso}" aria-label="Efeméride de artista del ${iso}" title="Nacimiento o defunción de artista">✎</button>${stBtn(iso,'galeria',g.status)}</div>
   </div>`;
 }
