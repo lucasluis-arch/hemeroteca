@@ -2503,7 +2503,8 @@
     "status": "progreso"
    },
    "tira": {
-    "status": "progreso"
+    "status": "progreso",
+    "comic": "garfield"
    },
    "galeria": {
     "status": "progreso"
