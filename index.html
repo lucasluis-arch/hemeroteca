@@ -124,14 +124,18 @@
   .sr .lb.soft{color:var(--ink-soft)}
   .sr select{flex:1; min-width:0; font-family:'Lora', serif; font-size:12px; padding:1px 2px; border:1px solid var(--rule); border-radius:3px; background:var(--paper); color:var(--ink); cursor:pointer; height:22px}
   .sr select.empty{color:var(--ink-soft)}
-  .dice{border:1px solid var(--rule); background:var(--paper); border-radius:3px; cursor:pointer; padding:0 3px; font-size:11px; height:22px; line-height:1}
-  .dice:hover{background:var(--paper-darker)}
+  .pick{position:relative; flex:1; min-width:0; height:22px; display:flex; align-items:center; gap:4px; padding:0 4px; border:1px solid var(--rule); border-radius:3px; background:var(--paper); cursor:pointer; font-size:12px; letter-spacing:-.01em; white-space:nowrap; overflow:hidden}
+  .pick:hover{border-color:var(--ink-soft)}
+  .pick .nm{overflow:hidden; text-overflow:ellipsis}
+  .pick .no{margin-left:auto; font-family:var(--mono); font-size:11px; font-weight:700; color:var(--ink)}
+  .pick.empty{color:var(--ink-soft)}
+  .pick select{position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; border:0}
   .flag{font-family:var(--mono); font-size:9.5px; font-weight:700; border-radius:2px; padding:0 3px; color:var(--paper)}
   .flag.n{background:var(--green)} .flag.m{background:var(--ink)}
   .pen{width:18px; height:18px; line-height:15px; padding:0; border-radius:50%; border:1px solid var(--rule); background:var(--paper); color:var(--ink-soft); font-size:10px; cursor:pointer; flex:none}
   .st{
-    flex:none; width:88px; height:22px; cursor:pointer; background:transparent; white-space:nowrap; overflow:hidden; padding:0 2px;
-    font-family:var(--type); font-size:11px; text-transform:uppercase;
+    flex:none; width:72px; height:22px; cursor:pointer; background:transparent; white-space:nowrap; overflow:hidden; padding:0 2px;
+    font-family:var(--type); font-size:10.5px; text-transform:uppercase;
     border:1.5px solid var(--rule); color:var(--ink-soft); border-radius:3px 7px 4px 8px/8px 4px 7px 3px; transition:transform .08s;
   }
   .st:active{transform:scale(.95) rotate(-1deg)}
@@ -361,7 +365,7 @@ const DEFAULT_STARTS = {heraldo:'2021-09-21', galeria:'2022-01-17'};
 const STATS_SINCE = '2027-01-01';
 const DIADE_SINCE = '2027-01-01'; // la sección Día de… existe desde esta fecha
 const secsFor = iso => iso < DIADE_SINCE ? SECS.filter(k => k !== 'diade') : SECS;
-const COMICS = [{id:'mafalda',label:'Mafalda'},{id:'gaturro',label:'Gaturro'},{id:'garfield',label:'Garfield'},{id:'charlie',label:'Charlie Brown'},{id:'pingu',label:'Pingu'}];
+const COMICS = [{id:'mafalda',label:'Mafalda',w:173119509},{id:'gaturro',label:'Gaturro',w:173119509},{id:'garfield',label:'Garfield',w:173119509},{id:'charlie',label:'Charlie Brown',w:173119509},{id:'pingu',label:'Pingu',w:25077374}];
 const COLS = [
   {key:'efemerides', title:'Efemérides'},
   {key:'diade', title:'Día de…'},
@@ -574,7 +578,18 @@ function setSave(kind){
     : kind === 'err' ? 'Error al guardar' : 'Guardado';
 }
 let toastTimer = null;
-function toast(m){ const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1900); }
+function toast(m, ms){ const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), ms || 1900); }
+
+// Sorteo de la tira con las probabilidades exactas de la regla de los dados
+// (d12 para cada una, d8 para Pingu, empates re-tirados): 24,13 % cada una y
+// 3,49 % Pingu. Los pesos son esas fracciones con denominador común.
+function pickComic(){
+  const total = COMICS.reduce((a,c) => a + c.w, 0), lim = Math.floor(0x100000000 / total) * total, r = new Uint32Array(1);
+  do crypto.getRandomValues(r); while(r[0] >= lim);
+  let x = r[0] % total;
+  for(const c of COMICS){ if(x < c.w) return c; x -= c.w; }
+  return COMICS[0];
+}
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- Cálculos ---------- */
@@ -705,7 +720,8 @@ function dayHtml(iso){
   const badges = (iso === t ? '<span class="badge hoy">hoy</span>' : '') + ms.map(m => `<span class="badge ${m.kind}">${esc(m.text)}</span>`).join('');
   const sec = sectionFor(iso), tc = cellOf(iso,'tira'), g = cellOf(iso,'galeria');
   const tn = tc.comic ? comicTotals().num[iso] : null;
-  const opts = `<option value="">Tira…</option>` + COMICS.map(c => `<option value="${c.id}"${tc.comic === c.id ? ' selected' : ''}>${c.label}${tc.comic === c.id && tn ? ' ' + tn : ''}</option>`).join('');
+  const opts = `<option value="">Sin tira</option><option value="__dado">🎲 Tirar el dado</option>` + COMICS.map(c => `<option value="${c.id}"${tc.comic === c.id ? ' selected' : ''}>${c.label}</option>`).join('');
+  const tLabel = COMICS.find(c => c.id === tc.comic);
   const flags = (g.birth ? '<span class="flag n" title="Nacimiento">N</span>' : '') + (g.death ? '<span class="flag m" title="Defunción">✝</span>' : '');
   return `<div class="${cls.join(' ')}" data-day="${iso}"${iso === t ? ' id="todayCard"' : ''}>
     <div class="dh"><span class="d">${p.d}</span><span class="m">${MON3[p.m-1]}</span><span class="n">H ${issue('heraldo',iso)}<br>G ${issue('galeria',iso)}</span></div>
@@ -713,7 +729,7 @@ function dayHtml(iso){
     <div class="sr s-efemerides"><span class="lb">Efemérides</span>${stBtn(iso,'efemerides',cellOf(iso,'efemerides').status)}</div>
     <div class="sr s-diade"><span class="lb${iso < DIADE_SINCE ? ' soft' : ''}">Día de…</span>${iso < DIADE_SINCE ? '<span class="lb soft" style="flex:none">desde el 1/1</span>' : stBtn(iso,'diade',cellOf(iso,'diade').status)}</div>
     <div class="sr s-secundaria"><span class="lb" title="${esc(sectionName(iso))}">${esc(sec.short || sec.label)}</span>${stBtn(iso,'secundaria',cellOf(iso,'secundaria').status)}</div>
-    <div class="sr s-tira"><select data-comic="${iso}" class="${tc.comic ? '' : 'empty'}" aria-label="Tira del ${iso}">${opts}</select><button type="button" class="dice" data-dice="${iso}" title="Tirar el dado">🎲</button>${stBtn(iso,'tira',tc.status)}</div>
+    <div class="sr s-tira"><label class="pick${tLabel ? '' : ' empty'}" title="${tLabel ? esc(tLabel.label) + (tn ? ' N°' + tn : '') : 'Elegir tira o tirar el dado'}"><span class="nm">${tLabel ? esc(tLabel.label) : 'Tira… 🎲'}</span>${tn ? `<span class="no">${tn}</span>` : ''}<select data-comic="${iso}" aria-label="Tira del ${iso}">${opts}</select></label>${stBtn(iso,'tira',tc.status)}</div>
     <div class="sr s-galeria"><span class="lb${g.name ? '' : ' soft'}" title="${esc(g.name || 'Galería')}">${flags} ${esc(g.name || 'Galería')}</span><button type="button" class="pen" data-pen="${iso}" aria-label="Efeméride de artista del ${iso}" title="Nacimiento o defunción de artista">✎</button>${stBtn(iso,'galeria',g.status)}</div>
   </div>`;
 }
@@ -771,14 +787,6 @@ list.addEventListener('click', e => {
     setCell(iso, sec, v, true);
     return;
   }
-  const dice = e.target.closest('[data-dice]');
-  if(dice){
-    const iso = dice.dataset.dice;
-    const pick = COMICS[Math.floor(Math.random() * COMICS.length)];
-    setCell(iso, 'tira', Object.assign({}, cellOf(iso,'tira'), {comic:pick.id}));
-    toast(`El dado dijo: ${pick.label}`);
-    return;
-  }
   const pen = e.target.closest('[data-pen]');
   if(pen){ openPop(pen.dataset.pen, pen); return; }
   const more = e.target.closest('[data-more]');
@@ -795,7 +803,13 @@ list.addEventListener('change', e => {
   const s = e.target.closest('[data-comic]'); if(!s) return;
   const iso = s.dataset.comic;
   const v = Object.assign({}, cellOf(iso,'tira'));
-  if(s.value) v.comic = s.value; else delete v.comic;
+  let val = s.value;
+  if(val === '__dado'){
+    const pick = pickComic();
+    val = pick.id;
+    toast(`🎲 Salió ${pick.label}`);
+  }
+  if(val) v.comic = val; else delete v.comic;
   setCell(iso, 'tira', v);
 });
 document.addEventListener('keydown', e => {
