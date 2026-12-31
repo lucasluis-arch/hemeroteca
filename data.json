@@ -2600,7 +2600,8 @@
   },
   "2027-01-16": {
    "galeria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-31"
    },
    "tira": {
     "status": "listo",
@@ -2608,15 +2609,18 @@
     "doneAt": "2026-12-30"
    },
    "diade": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-31"
    },
    "efemerides": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-31"
    }
   },
   "2027-01-17": {
    "galeria": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-31"
    },
    "tira": {
     "status": "listo",
@@ -2624,10 +2628,12 @@
     "doneAt": "2026-12-30"
    },
    "efemerides": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-31"
    },
    "diade": {
-    "status": "progreso"
+    "status": "listo",
+    "doneAt": "2026-12-31"
    }
   }
  }
