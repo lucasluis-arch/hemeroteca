@@ -2547,13 +2547,12 @@
     "comic": "gaturro",
     "doneAt": "2026-12-30"
    },
-   "efemerides": {
-    "status": "listo",
-    "doneAt": "2026-12-31"
-   },
    "diade": {
     "status": "listo",
     "doneAt": "2026-12-31"
+   },
+   "efemerides": {
+    "status": "progreso"
    }
   },
   "2027-01-14": {
